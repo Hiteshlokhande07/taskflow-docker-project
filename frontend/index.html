@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow — Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">✦</span><span>taskflow</span></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <a class="nav-item active" href="#"><span>▦</span> Overview</a>
+    <a class="nav-item" href="#task-list"><span>☷</span> My tasks</a>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon">✧</div><strong>Stay in flow</strong><p>Small steps make big progress. Keep your team moving.</p></div>
+      <div class="profile"><div class="avatar">HK</div><div><strong>Workspace owner</strong><small>Personal workspace</small></div><span class="dots">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb">Workspace <span>/</span> Overview</div>
+      <div class="top-actions"><span class="today" id="today"></span><div class="avatar small">HK</div></div>
+    </header>
+    <section class="welcome">
+      <div><div class="eyebrow">YOUR PRODUCTIVITY, AT A GLANCE</div><h1>Good work starts<br class="mobile-break"> with a clear plan<span>.</span></h1><p>Keep your priorities close and make today count.</p></div>
+      <button class="primary-btn" id="open-modal"><span>＋</span> New task</button>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon purple">▤</span></div><div class="stat-value" id="total-count">0</div><div class="stat-foot">Across your workspace</div></article>
+      <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon blue">◷</span></div><div class="stat-value" id="progress-count">0</div><div class="stat-foot">Work currently moving</div></article>
+      <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><div class="stat-value" id="completed-count">0</div><div class="stat-foot">Tasks checked off</div></article>
+      <article class="stat-card"><div class="stat-top"><span>Pending</span><span class="stat-icon orange">◌</span></div><div class="stat-value" id="pending-count">0</div><div class="stat-foot">Ready for your attention</div></article>
+    </section>
+
+    <section class="task-panel" id="task-list">
+      <div class="panel-heading"><div><div class="eyebrow">THE BIG PICTURE</div><h2>Your tasks</h2></div><button class="text-btn" id="refresh-btn">↻ Refresh</button></div>
+      <div class="toolbar"><div class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search tasks..."></div><select id="filter"><option value="All">All tasks</option><option>Pending</option><option>In Progress</option><option>Completed</option></select></div>
+      <div class="table-head"><span>TASK</span><span>PRIORITY</span><span>STATUS</span><span>ACTION</span></div>
+      <div id="tasks"><div class="empty"><div class="empty-symbol">✦</div><strong>Loading your workspace...</strong><p>Connecting to your task database.</p></div></div>
+      <div class="panel-footer"><span id="task-total">0 tasks</span><span>Synced with your workspace</span></div>
+    </section>
+    <footer>Made for focused work <span>✦</span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modal">
+  <form class="modal" id="task-form">
+    <button type="button" class="close-btn" id="close-modal">×</button>
+    <div class="eyebrow">MAKE IT HAPPEN</div><h2>Create a task</h2><p class="modal-sub">Add a clear next step to your workspace.</p>
+    <label>Task name<input id="task-title" maxlength="180" required placeholder="e.g. Prepare deployment pipeline"></label>
+    <label>Description <span class="optional">Optional</span><textarea id="task-description" rows="3" placeholder="Add a little context..."></textarea></label>
+    <label>Priority<select id="task-priority"><option>Medium</option><option>High</option><option>Low</option></select></label>
+    <div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-modal">Cancel</button><button class="primary-btn" type="submit">Create task</button></div>
+    <div class="form-error" id="form-error"></div>
+  </form>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

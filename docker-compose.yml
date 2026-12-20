@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: taskflow-db
+    environment:
+      POSTGRES_DB: taskflow
+      POSTGRES_USER: taskflow_user
+      POSTGRES_PASSWORD: change_this_password
+    volumes:
+      - taskflow-db-data:/var/lib/postgresql/data
+    networks:
+      - taskflow-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taskflow_user -d taskflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  api:
+    build: ./backend
+    image: taskflow-backend:v1
+    container_name: taskflow-api
+    environment:
+      DB_HOST: db
+      DB_NAME: taskflow
+      DB_USER: taskflow_user
+      DB_PASSWORD: change_this_password
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - taskflow-net
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    image: taskflow-frontend:v1
+    container_name: taskflow-web
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    networks:
+      - taskflow-net
+    restart: unless-stopped
+
+networks:
+  taskflow-net:
+    driver: bridge
+
+volumes:
+  taskflow-db-data:
